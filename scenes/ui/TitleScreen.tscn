@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c3k4ik7omm8qn"]
+
+[ext_resource type="Script" uid="uid://vb80r8842v6p" path="res://scripts/title_screen.gd" id="1_33myp"]
+[ext_resource type="Texture2D" uid="uid://c3ymxdnonna6d" path="res://assets/images/ui/TorsQuest_Title.png" id="2_wjdat"]
+[ext_resource type="Texture2D" uid="uid://betkef2pw02x1" path="res://assets/images/ui/Button_Play_Normal.png" id="3_uo32f"]
+[ext_resource type="Texture2D" uid="uid://bqfabl2u0srst" path="res://assets/images/ui/Button_Play_Pressed.png" id="4_ags2q"]
+[ext_resource type="Texture2D" uid="uid://by3ws2q3uope0" path="res://assets/images/ui/Button_Exit_Normal.png" id="5_baskw"]
+[ext_resource type="Texture2D" uid="uid://cscqor4kwfb45" path="res://assets/images/ui/Button_Exit_Pressed.png" id="6_5nq3i"]
+
+[node name="TitleScreen" type="CanvasLayer" unique_id=445152154]
+script = ExtResource("1_33myp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=501668309]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21568628, 0.21568628, 0.21568628, 0.39215687)
+
+[node name="Title" type="Sprite2D" parent="." unique_id=305271936]
+position = Vector2(448, 240)
+scale = Vector2(4, 4)
+texture = ExtResource("2_wjdat")
+
+[node name="DropShadow" type="Sprite2D" parent="Title" unique_id=645908023]
+modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+position = Vector2(2, 2)
+texture = ExtResource("2_wjdat")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=1314445072]
+offset_left = 88.0
+offset_top = 472.0
+offset_right = 185.0
+offset_bottom = 504.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("3_uo32f")
+texture_pressed = ExtResource("4_ags2q")
+
+[node name="DropShadow" type="Sprite2D" parent="PlayButton" unique_id=1377343923]
+modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+position = Vector2(51.5, 18.5)
+texture = ExtResource("3_uo32f")
+
+[node name="ExitButton" type="TextureButton" parent="." unique_id=366568362]
+offset_left = 518.0
+offset_top = 472.0
+offset_right = 615.0
+offset_bottom = 504.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("5_baskw")
+texture_pressed = ExtResource("6_5nq3i")
+
+[node name="DropShadow" type="Sprite2D" parent="ExitButton" unique_id=1028938099]
+modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+position = Vector2(51.5, 18.5)
+texture = ExtResource("3_uo32f")
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

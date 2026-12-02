@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bmvukfe8l5wrm"]
+
+[ext_resource type="Texture2D" uid="uid://buobk3pqh08er" path="res://assets/images/Ljarillo_New&Cave/Cave/BG_LYRS/Cavelevel_BG_1.png" id="1_u2v30"]
+[ext_resource type="Texture2D" uid="uid://cmybushudb67i" path="res://assets/images/Ljarillo_New&Cave/Cave/BG_LYRS/Cavelevel_BG_2.png" id="2_2bro0"]
+[ext_resource type="Texture2D" uid="uid://5qytdidwbtue" path="res://assets/images/Ljarillo_New&Cave/Cave/BG_LYRS/Cavelevel_BG_3.png" id="3_ffttp"]
+[ext_resource type="Texture2D" uid="uid://djifl7wmb1sbe" path="res://assets/images/Ljarillo_New&Cave/Cave/BG_LYRS/Cavelevel_BG_4.png" id="4_5dhou"]
+
+[node name="Stage3Background" type="Node2D" unique_id=429060158]
+position = Vector2(480, 296)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1500719513]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 56)
+repeat_size = Vector2(320, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1003645055]
+texture = ExtResource("1_u2v30")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1891795910]
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(0, -56)
+repeat_size = Vector2(320, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1001129528]
+position = Vector2(0, 112)
+texture = ExtResource("2_2bro0")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=406300140]
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-8, -8)
+repeat_size = Vector2(320, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1939155712]
+position = Vector2(0, 69)
+texture = ExtResource("3_ffttp")
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=1159964633]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(320, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=124112910]
+position = Vector2(0, 54)
+texture = ExtResource("4_5dhou")

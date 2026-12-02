@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://wvdy05qy4osq"]
+
+[ext_resource type="Script" uid="uid://blaor4sc0rc22" path="res://scripts/hud.gd" id="1_kw0id"]
+[ext_resource type="Script" uid="uid://bghk7y3t50m3p" path="res://scripts/health_bar.gd" id="2_atyv1"]
+[ext_resource type="Texture2D" uid="uid://bkul2qom577xh" path="res://assets/images/ui/full_heart_icon.png" id="3_4ed8p"]
+[ext_resource type="Texture2D" uid="uid://lsf74x0fv55x" path="res://assets/images/ui/gold_icon.png" id="4_4ed8p"]
+[ext_resource type="Texture2D" uid="uid://c4rd6148g264k" path="res://assets/images/ui/empty_heart_icon.png" id="4_rnyu1"]
+[ext_resource type="Texture2D" uid="uid://jxh6jxxaaewj" path="res://assets/images/ui/lives_icon.png" id="6_rnyu1"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1449400488]
+script = ExtResource("1_kw0id")
+
+[node name="LivesLabel" type="Label" parent="." unique_id=1670614611]
+offset_left = 88.0
+offset_top = 64.0
+offset_right = 121.0
+offset_bottom = 98.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 24
+text = "x 0"
+
+[node name="LivesIcon" type="Sprite2D" parent="LivesLabel" unique_id=248212328]
+position = Vector2(-24, 16)
+scale = Vector2(2, 2)
+texture = ExtResource("6_rnyu1")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1958995805]
+offset_left = 216.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 61.000015
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldLabel" type="Label" parent="." unique_id=1201255918]
+offset_left = 236.0
+offset_top = 64.0
+offset_right = 269.00012
+offset_bottom = 98.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 24
+text = "x 0"
+
+[node name="GoldIcon" type="Sprite2D" parent="GoldLabel" unique_id=1050575750]
+position = Vector2(-20, 16)
+scale = Vector2(2, 2)
+texture = ExtResource("4_4ed8p")
+
+[node name="HealthBar" type="HBoxContainer" parent="." unique_id=931389342]
+offset_left = 32.0
+offset_right = 72.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+script = ExtResource("2_atyv1")
+full_heart = ExtResource("3_4ed8p")
+empty_heart = ExtResource("4_rnyu1")
+
+[node name="Timer" type="Timer" parent="." unique_id=1472632684]

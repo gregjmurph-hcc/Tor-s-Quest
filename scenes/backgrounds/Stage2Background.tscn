@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c4gter35ryf8r"]
+
+[ext_resource type="Texture2D" uid="uid://xcaiwgyve8qb" path="res://assets/images/LJarillo_BG_Desert/sprite_0.png" id="1_o0jkv"]
+[ext_resource type="Texture2D" uid="uid://bw62bbwdht0sy" path="res://assets/images/LJarillo_BG_Desert/sprite_2.png" id="2_uc3me"]
+[ext_resource type="Texture2D" uid="uid://dtiap1dpunvjn" path="res://assets/images/LJarillo_BG_Desert/sprite_3.png" id="3_ua8tc"]
+[ext_resource type="Texture2D" uid="uid://dhk7dk2rmxsx3" path="res://assets/images/LJarillo_BG_Desert/sprite_4.png" id="4_6p0ho"]
+[ext_resource type="Texture2D" uid="uid://66jcrqnosb2l" path="res://assets/images/LJarillo_BG_Desert/sprite_1.png" id="5_ilki4"]
+
+[node name="Stage2Background" type="Node2D" unique_id=429060158]
+position = Vector2(480, 296)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1500719513]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 56)
+repeat_size = Vector2(320, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1003645055]
+texture = ExtResource("1_o0jkv")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1891795910]
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(0, -56)
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(-40, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1001129528]
+position = Vector2(0, 112)
+texture = ExtResource("2_uc3me")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=406300140]
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-8, -8)
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(-45, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1939155712]
+position = Vector2(0, 69)
+texture = ExtResource("3_ua8tc")
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=1159964633]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(-50, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=124112910]
+position = Vector2(0, 54)
+texture = ExtResource("4_6p0ho")
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=305493849]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(0, 32)
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(-35, 0)
+repeat_times = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=2101728811]
+texture = ExtResource("5_ilki4")

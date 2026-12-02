@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://buxhda4gdm3g2"]
+
+[ext_resource type="Script" uid="uid://h7vuyh8jy2co" path="res://scripts/goal.gd" id="1_1vubm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_govr4"]
+size = Vector2(20, 384)
+
+[node name="Goal" type="Area2D" unique_id=1354514486]
+collision_mask = 2
+script = ExtResource("1_1vubm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=335104977]
+shape = SubResource("RectangleShape2D_govr4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
