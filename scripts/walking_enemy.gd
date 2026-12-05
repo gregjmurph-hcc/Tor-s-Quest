@@ -125,17 +125,19 @@ func check_for_player():
 	state = State.CHARGE
 	state_timer = charge_duration
 
-func _on_contact_area_body_entered(body: Node2D) -> void:
+func _on_stomp_area_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 		
-	var top = global_position.y - $CollisionShape2D.shape.size.y / 2
-		
-	if body.falling and body.global_position.y < top:
-		body.velocity.y = -500.0
-		body.gain_points(points)
-		queue_free()
-	else:
+	if not body.falling:
+		return
+
+	body.velocity.y = -500.0
+	body.gain_points(points)
+	queue_free()
+
+func _on_contact_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
 		body.take_damage(1)
 		
 func _on_player_spotted(body: Node2D):

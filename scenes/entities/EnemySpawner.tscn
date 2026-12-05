@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c35ivw4o5n2cq"]
+
+[ext_resource type="Script" uid="uid://b1v2ylqvfe38i" path="res://scripts/spawner.gd" id="1_puku2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_govr4"]
+size = Vector2(20, 600)
+
+[node name="EnemySpawner" type="Area2D" unique_id=1354514486]
+collision_mask = 2
+script = ExtResource("1_puku2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=335104977]
+shape = SubResource("RectangleShape2D_govr4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

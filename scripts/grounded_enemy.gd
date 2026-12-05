@@ -14,7 +14,7 @@ enum Behavior { BITE, SHOOTER }
 var player: Node2D
 var attack_timer = 0.0
 var direction = Vector2.RIGHT
-var shooting = false
+var attacking = false
 var projectile_fired = false
 
 func _ready() -> void:
@@ -27,19 +27,26 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	attack_timer = maxf(0.0, attack_timer - delta)
 	
-	if not is_instance_valid(player) or attack_timer > 0.0 or shooting:
+	if not is_instance_valid(player) or attack_timer > 0.0 or attacking:
 		return
-	if behavior == Behavior.BITE:
-		bite()
-	else:
-		shooting = true
-		projectile_fired = false
-		sprite.play("shoot")
+		
+	match behavior:
+		Behavior.BITE:
+			attacking = true
+			bite()
+		Behavior.SHOOTER:
+			attacking = true
+			projectile_fired = false
+			sprite.play("shoot")
+			
+	if not attacking:
+		sprite.play("idle")
 	
 func bite():
 	sprite.play("bite")
 	player.take_damage(1)
 	attack_timer = attack_cooldown
+	attacking = false
 	
 func shoot():
 	if projectile_scene == null:
@@ -65,5 +72,5 @@ func _on_sprite_frame_changed() -> void:
 
 func _on_sprite_animation_finished() -> void:
 	if sprite.animation == "shoot":
-		shooting = false
+		attacking = false
 		attack_timer = attack_cooldown

@@ -3,12 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://c1xk8jd81bdhn" path="res://assets/images/ui/Button_Restart_Normal.png" id="1_lhij4"]
 [ext_resource type="Script" uid="uid://dkc35i086hmg3" path="res://scripts/game_over_screen.gd" id="1_wdbrb"]
 [ext_resource type="Texture2D" uid="uid://cppufylkqs5x2" path="res://assets/images/ui/Button_Restart_Pressed.png" id="2_wdbrb"]
+[ext_resource type="Texture2D" uid="uid://dh8j3d888tuvp" path="res://assets/images/LJarillo_BG_LevelOne/LevelOne_BG_Whole.png" id="2_xfpdw"]
 [ext_resource type="Texture2D" uid="uid://betkef2pw02x1" path="res://assets/images/ui/Button_Play_Normal.png" id="3_xfpdw"]
 [ext_resource type="Texture2D" uid="uid://by3ws2q3uope0" path="res://assets/images/ui/Button_Exit_Normal.png" id="4_ln0yf"]
 [ext_resource type="Texture2D" uid="uid://cscqor4kwfb45" path="res://assets/images/ui/Button_Exit_Pressed.png" id="5_ns8sj"]
 
 [node name="GameOverScreen" type="CanvasLayer" unique_id=490780970]
 script = ExtResource("1_wdbrb")
+
+[node name="LevelOneBgWhole" type="Sprite2D" parent="." unique_id=1532820056]
+position = Vector2(448, 304)
+scale = Vector2(3, 3)
+texture = ExtResource("2_xfpdw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=124239831]
 anchors_preset = 15
@@ -37,6 +43,29 @@ theme_override_constants/outline_size = 2
 theme_override_constants/shadow_outline_size = 2
 theme_override_font_sizes/font_size = 96
 text = "Game Over"
+
+[node name="Score" type="Label" parent="." unique_id=1099648774]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.5
+offset_top = -60.625
+offset_right = 260.5
+offset_bottom = 71.375244
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 72
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RestartButton" type="TextureButton" parent="." unique_id=1921608819]
 anchors_preset = 4

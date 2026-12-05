@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c7p5yhefotgqh"]
 
 [ext_resource type="Script" uid="uid://c3rkw22mwr7dd" path="res://scripts/player.gd" id="1_o7et6"]
-[ext_resource type="PackedScene" uid="uid://c0k3r7uyo1os7" path="res://scenes/entities/SpearProjectile.tscn" id="2_7jddb"]
+[ext_resource type="PackedScene" uid="uid://c0k3r7uyo1os7" path="res://scenes/entities/projectiles/SpearProjectile.tscn" id="2_7jddb"]
 [ext_resource type="Texture2D" uid="uid://co06v3phn52mi" path="res://assets/images/player/Caveman_Walk-1.png(1).png" id="3_24gqh"]
 [ext_resource type="Texture2D" uid="uid://j1agstniaeyv" path="res://assets/images/player/Caveman_Jump.png" id="3_yjynp"]
 [ext_resource type="Texture2D" uid="uid://cs4v2y8ipq72n" path="res://assets/images/player/Caveman_Throw.png" id="4_yjynp"]
-[ext_resource type="Texture2D" uid="uid://drtschk73x1rv" path="res://assets/images/Dino_flight_1.png" id="5_j1g85"]
+[ext_resource type="Texture2D" uid="uid://drtschk73x1rv" path="res://assets/images/player/Dino_flight_1.png" id="5_j1g85"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h683u"]
 atlas = ExtResource("3_yjynp")

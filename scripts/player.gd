@@ -6,6 +6,8 @@ signal life_changed(lives: int)
 signal health_changed(health: int)
 signal gold_changed(gold: int)
 signal points_changed(points: int)
+signal stage_2_respawn
+signal end_stage
 
 @onready var sprite = $AnimatedSprite2D
 @onready var coll_shape = $CollisionShape2D
@@ -25,12 +27,13 @@ const WALL_JUMP_CONTROL_LOCK = 0.18
 const WALL_JUMP_SPEED_X = 300
 const WALL_JUMP_SPEED_Y = -450
 const WALL_SLIDE_SPEED = 100
-const FLY_SPEED = 150
+const FLY_SPEED = 250
 const ACCEL = 2000
 const DECEL = 1500
 const COYOTE_TIME = 0.05
 const WALL_COYOTE_TIME = 0.1
-const THROW_COOLDOWN = 0.3
+const THROW_COOLDOWN = 0.2
+const SCREEN_MARGIN = Vector2(24.0, 24.0)
 
 var jump_buffer_timer = 0.0
 var wall_jump_lock_timer = 0.0
@@ -131,29 +134,31 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		update_animation(clinging)
 	else:
-		var direction = Input.get_vector("left", "right", "up", "down")
-		
-		if direction:
-			velocity += direction * ACCEL * delta
-			velocity = velocity.limit_length(FLY_SPEED)
-		else:
-			velocity = velocity.move_toward(Vector2.ZERO, DECEL * delta)
-			
-		throw_timer = maxf(throw_timer - delta, 0.0)
-		throwing = true if throw_timer > 0 else false
-		if not throwing:
-			sprite.play("idle")
-			
-		if Input.is_action_pressed("jump") and throw_timer <= 0:
-			var projectile = projectile_scene.instantiate()
-			get_tree().current_scene.add_child(projectile)
-			projectile.global_position = global_position + Vector2(0, -8)
-			
-			throw_timer = THROW_COOLDOWN
-			sprite.play("throw")
+		ptera_shooter_logic(delta)
 		
 		move_and_slide()
 		update_animation()
+		
+func ptera_shooter_logic(delta: float):
+	var direction = Input.get_axis("up", "down")
+	if direction:
+		velocity.y += direction * ACCEL * delta
+		velocity = velocity.limit_length(FLY_SPEED)
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, DECEL * delta)
+		
+	throw_timer = maxf(throw_timer - delta, 0.0)
+	throwing = true if throw_timer > 0 else false
+	if not throwing:
+		sprite.play("idle")
+		
+	if Input.is_action_pressed("jump") and throw_timer <= 0:
+		var projectile = projectile_scene.instantiate()
+		get_tree().current_scene.add_child(projectile)
+		projectile.global_position = global_position + Vector2(0, -8)
+		
+		throw_timer = THROW_COOLDOWN
+		sprite.play("throw")
 	
 func update_animation(clinging: bool = false):
 	if not on_ptera:
@@ -196,7 +201,10 @@ func lose_life():
 		health = max_health
 		is_dead = false
 		health_changed.emit(health)
-		position = player_start.position
+		if not on_ptera:
+			position = player_start.position
+		else:
+			stage_2_respawn.emit()
 		
 func gain_life(amount: int):
 	lives += amount
@@ -216,10 +224,13 @@ func gain_points(amount: int):
 func reset():
 	lives = starting_lives
 	health = max_health
+	is_dead = false
 	gold = 0
 	points = 0
+	life_changed.emit(lives)
 	health_changed.emit(health)
 	gold_changed.emit(gold)
+	points_changed.emit(points)
 	
 func get_on_ptera():
 	on_ptera = true
@@ -235,3 +246,6 @@ func get_off_ptera():
 	coll_shape.shape.radius = 6.0
 	coll_shape.shape.height = 24.0
 	coll_shape.position.y = -12.0
+	
+func end_of_stage():
+	end_stage.emit()

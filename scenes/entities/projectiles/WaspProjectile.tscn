@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bfa1e0f0rvah"]
+
+[ext_resource type="Script" uid="uid://bgx1abif10so3" path="res://scripts/enemy_projectile.gd" id="1_umv2v"]
+[ext_resource type="Texture2D" uid="uid://de15lv06fi6rv" path="res://assets/images/Insect Fly/Untitled_2.png" id="2_umv2v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_govr4"]
+radius = 7.0
+
+[node name="WaspProjectile" type="Area2D" unique_id=1543966288]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_umv2v")
+speed = 300
+lifetime = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514061994]
+position = Vector2(8, 0)
+texture = ExtResource("2_umv2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=239305799]
+shape = SubResource("CircleShape2D_govr4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c0k3r7uyo1os7"]
+
+[ext_resource type="Script" uid="uid://ca3oi2xe4vido" path="res://scripts/spear_projectile.gd" id="1_s57xr"]
+[ext_resource type="Texture2D" uid="uid://7iwe7n0uyuer" path="res://assets/images/player/spear.png" id="2_avyab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_govr4"]
+size = Vector2(20, 16)
+
+[node name="SpearProjectile" type="Area2D" unique_id=1152890688]
+collision_mask = 4
+script = ExtResource("1_s57xr")
+speed = 400
+lifetime = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1998697751]
+texture = ExtResource("2_avyab")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=476371790]
+shape = SubResource("RectangleShape2D_govr4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b82mi3scbxt6h"]
+
+[ext_resource type="Script" uid="uid://qf2mmo7upnrb" path="res://scripts/walking_enemy.gd" id="1_7j243"]
+[ext_resource type="Texture2D" uid="uid://5l6wa0ieainh" path="res://assets/images/Dino 2 Walk/DINO_02_WALK_01.png" id="2_rxk65"]
+[ext_resource type="Texture2D" uid="uid://colxovuex4pw5" path="res://assets/images/Dino 2 Walk/DINO_02_WALK_02.png" id="3_dqiw8"]
+[ext_resource type="Texture2D" uid="uid://cnpt8j8np0h4x" path="res://assets/images/Dino 2 Walk/DINO_02_WALK_03.png" id="4_xx5lg"]
+[ext_resource type="Texture2D" uid="uid://cbyiwnuvblgyx" path="res://assets/images/Dino 2 Walk/DINO_02_WALK_04.png" id="5_qxcuf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_govr4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rxk65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dqiw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xx5lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qxcuf")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o0djg"]
+size = Vector2(38, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24gqh"]
+size = Vector2(38, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_081ir"]
+size = Vector2(36, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_govr4"]
+size = Vector2(125, 33)
+
+[node name="Tricera" type="CharacterBody2D" unique_id=625916925]
+collision_layer = 4
+script = ExtResource("1_7j243")
+wall_probe_forward = 0.0
+move_speed = 30
+can_dash = true
+dash_speed = 120
+dash_duration = 1.3
+points = 200
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=300329224]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_govr4")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1742264371]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_o0djg")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1047634604]
+position = Vector2(0, -16)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=164368627]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_24gqh")
+
+[node name="StompArea" type="Area2D" parent="." unique_id=1742291737]
+position = Vector2(0, -16)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=469147161]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_081ir")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1771029702]
+position = Vector2(0, -17)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=769664110]
+shape = SubResource("RectangleShape2D_govr4")
+
+[node name="WallRay" type="RayCast2D" parent="." unique_id=166645682]
+position = Vector2(0, -5)
+rotation = -1.5707964
+target_position = Vector2(0, 20)
+
+[node name="LedgeRay" type="RayCast2D" parent="." unique_id=1143496335]
+target_position = Vector2(0, 20)
+
+[connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]
+[connection signal="body_entered" from="StompArea" to="." method="_on_stomp_area_body_entered"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_player_spotted"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_player_lost"]

@@ -27,6 +27,7 @@ window/stretch/aspect="expand"
 
 player=""
 world=""
+enemies=""
 
 [input]
 

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dbdfj58cveqjx"]
+
+[ext_resource type="Script" uid="uid://80v0o6sftdhq" path="res://scripts/diplo.gd" id="1_rojd6"]
+[ext_resource type="Texture2D" uid="uid://dxussfrsbm63k" path="res://assets/images/Long Neck Dino/DINO_HD.png" id="1_w6qxh"]
+[ext_resource type="Texture2D" uid="uid://gq0hmj83a58f" path="res://assets/images/Long Neck Dino/DINO_NCK.png" id="2_f6yqc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_govr4"]
+radius = 24.0
+height = 640.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c5dcw"]
+radius = 24.0
+height = 640.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_govr4"]
+size = Vector2(20, 600)
+
+[node name="Diplo" type="CharacterBody2D" unique_id=353331133 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_rojd6")
+health = 15
+points = 250
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1180929105]
+position = Vector2(0, -32)
+texture = ExtResource("1_w6qxh")
+
+[node name="DinoNck" type="Sprite2D" parent="Sprite2D" unique_id=63944928]
+position = Vector2(13, 64)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck2" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=1826777048]
+position = Vector2(0, 64)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck3" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=2119799950]
+position = Vector2(0, 128)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck4" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=123654422]
+position = Vector2(0, 192)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck5" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=1617474709]
+position = Vector2(0, 256)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck6" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=43164273]
+position = Vector2(0, 320)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck7" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=862369880]
+position = Vector2(0, 384)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck8" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=300384837]
+position = Vector2(0, 448)
+texture = ExtResource("2_f6yqc")
+
+[node name="DinoNck9" type="Sprite2D" parent="Sprite2D/DinoNck" unique_id=264179936]
+position = Vector2(0, 512)
+texture = ExtResource("2_f6yqc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=389354956]
+position = Vector2(0, 256)
+shape = SubResource("CapsuleShape2D_govr4")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1576439485]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=1936275099]
+position = Vector2(0, 256)
+shape = SubResource("CapsuleShape2D_c5dcw")
+
+[node name="TriggerArea" type="Area2D" parent="." unique_id=429707521]
+position = Vector2(0, -96)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=815089402]
+position = Vector2(-400, -328)
+shape = SubResource("RectangleShape2D_govr4")
+
+[connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]
+[connection signal="body_entered" from="TriggerArea" to="." method="_on_trigger_area_body_entered"]

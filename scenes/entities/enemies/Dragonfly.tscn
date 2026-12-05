@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cso22kuepeht6"]
+
+[ext_resource type="Script" uid="uid://lhdihm0y8nee" path="res://scripts/flying_enemy.gd" id="1_136lb"]
+[ext_resource type="Texture2D" uid="uid://cimtloarvddln" path="res://assets/images/Insect Fly 2/DRGFLY_01.png" id="2_jp7kd"]
+[ext_resource type="Texture2D" uid="uid://bsorcppw6frhs" path="res://assets/images/Insect Fly 2/DRGFLY_02.png" id="3_6t7k7"]
+[ext_resource type="Texture2D" uid="uid://biwbho72s4cmd" path="res://assets/images/Insect Fly 2/DRGFLY_03.png" id="4_slm8q"]
+[ext_resource type="Texture2D" uid="uid://4w157p1argmu" path="res://assets/images/Insect Fly 2/DRGFLY_04.png" id="5_nl4g2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_136lb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jp7kd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6t7k7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_slm8q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nl4g2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlj75"]
+size = Vector2(34, 40.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yq3s4"]
+size = Vector2(50, 24)
+
+[node name="Dragonfly" type="CharacterBody2D" unique_id=949951310 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_136lb")
+behavior = 2
+health = 5
+points = 150
+zigzag_speed = 50
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=268554911]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_136lb")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1407976700]
+position = Vector2(-17, -3.75)
+shape = SubResource("RectangleShape2D_rlj75")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=929997298]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=765755467]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_yq3s4")
+
+[connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]

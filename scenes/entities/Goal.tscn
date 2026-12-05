@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://h7vuyh8jy2co" path="res://scripts/goal.gd" id="1_1vubm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_govr4"]
-size = Vector2(20, 384)
+size = Vector2(20, 600)
 
 [node name="Goal" type="Area2D" unique_id=1354514486]
 collision_mask = 2

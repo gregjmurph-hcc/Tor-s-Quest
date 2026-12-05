@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bfef7rodt5ug8"]
+
+[ext_resource type="Script" uid="uid://lhdihm0y8nee" path="res://scripts/flying_enemy.gd" id="1_vywrt"]
+[ext_resource type="Texture2D" uid="uid://bbbq4fg0g02mv" path="res://assets/images/Insect Fly/INSCT_FLY_01.png" id="2_33o1x"]
+[ext_resource type="PackedScene" uid="uid://bfa1e0f0rvah" path="res://scenes/entities/projectiles/WaspProjectile.tscn" id="2_rilmb"]
+[ext_resource type="Texture2D" uid="uid://bpdafp2ose5ns" path="res://assets/images/Insect Fly/INSCT_FLY_02.png" id="3_rilmb"]
+[ext_resource type="Texture2D" uid="uid://dnwdpdktq51cb" path="res://assets/images/Insect Fly/INSCT_FLY_03.png" id="4_f44cr"]
+[ext_resource type="Texture2D" uid="uid://bhmtm438e0cyk" path="res://assets/images/Insect Fly/INSCT_FLY_04.png" id="5_7i437"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s57xr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_33o1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rilmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f44cr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7i437")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_govr4"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5dcw"]
+
+[node name="Wasp" type="CharacterBody2D" unique_id=949951310 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_vywrt")
+behavior = 2
+projectile_scene = ExtResource("2_rilmb")
+points = 50
+approach_speed = 10
+slow_speed = 5
+fire_rate = 2.0
+zigzag_speed = 50
+zigzag_width = 150
+zigzag_amount = 10
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=268554911]
+sprite_frames = SubResource("SpriteFrames_s57xr")
+autoplay = "default"
+frame_progress = 0.74218816
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1407976700]
+shape = SubResource("CircleShape2D_govr4")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=2101941919]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=1771280706]
+shape = SubResource("CircleShape2D_c5dcw")
+
+[connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]

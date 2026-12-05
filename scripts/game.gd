@@ -1,49 +1,44 @@
 extends Node
 
 @export var stage_scenes: Array[PackedScene]
-@export var stage_backgrounds: Array[PackedScene]
 @export var stage_start_positions: Array[Vector2]
 @onready var stage_container = $StageContainer
 @onready var player = $Player
 @onready var player_start = $PlayerStart
-@onready var player_follow_camera = $Player/FollowCamera2D
+@onready var player_camera = $Player/FollowCamera2D
 @onready var fixed_camera = $FixedCamera2D
 @onready var hud = $Hud
 @onready var pause_screen = $PauseScreen
 @onready var game_over_screen = $GameOverScreen
 
 var current_stage: Node2D
-var current_stage_num = 1
+var current_stage_num = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	stage_container.hide()
-	create_stage()
+	player_camera.enabled = false
+	fixed_camera.enabled = true
 	
 func create_stage():
 	var index = current_stage_num - 1
 	clear_stage()
-	if index < stage_backgrounds.size() and stage_backgrounds[index] != null:
-		stage_container.add_child(stage_backgrounds[index].instantiate())
-		
 	current_stage = stage_scenes[index].instantiate() as Node2D
 	stage_container.add_child(current_stage)
 	
 	if index < stage_start_positions.size():
 		player_start.position = stage_start_positions[index]
 	setup_stage(index)
-	player.position = player_start.position
+	player.global_position = player_start.position
 	
 func setup_stage(index):
 	if index == 0:
 		player.get_off_ptera()
+		player_camera.enabled = true
+		fixed_camera.enabled = false
 	elif index == 1:
 		player.get_on_ptera()
-		player_follow_camera.enabled = false
-		fixed_camera.enabled = true
-	elif index == 2:
-		player.get_off_ptera()
-		player_follow_camera.enabled = false
+		player_camera.enabled = false
 		fixed_camera.enabled = true
 	
 func clear_stage():
@@ -53,7 +48,17 @@ func clear_stage():
 	
 func advance_stage():
 	current_stage_num += 1
-	create_stage()
+	if current_stage_num == 3:
+		player.paused = true
+		player.hide()
+		pause_screen.game_started = false
+		clear_stage()
+		hud.hide()
+		game_over_screen.show_score(player.points)
+		game_over_screen.win_back()
+		game_over_screen.show()
+	else:
+		create_stage()
 		
 func _on_title_screen_start_game() -> void:
 	$Stage1Background.hide()
@@ -61,6 +66,7 @@ func _on_title_screen_start_game() -> void:
 	player.paused = false
 	player.show()
 	hud.show()
+	create_stage()
 
 func _on_pause_screen_restart_game() -> void:
 	current_stage.queue_free()
@@ -71,23 +77,25 @@ func _on_pause_screen_restart_game() -> void:
 
 func _on_game_over_screen_restart_game() -> void:
 	current_stage_num = 1
-	current_stage.queue_free()
+	if current_stage:
+		current_stage.queue_free()
 	player.paused = false
 	player.reset()
-	player_start.position = Vector2(64, 448)
+	player_start.position = stage_start_positions[0]
 	player.position = player_start.position
 	pause_screen.game_started = true
 	game_over_screen.hide()
+	hud.show()
 	create_stage()
+	player.show()
 
 func _on_player_out_of_lives() -> void:
 	player.paused = true
 	pause_screen.game_started = false
 	game_over_screen.show()
 
-func _on_goal_next_stage() -> void:
+func _on_player_end_stage() -> void:
 	player.paused = true
 	player.heal(3)
 	advance_stage()
-	create_stage()
 	player.paused = false
