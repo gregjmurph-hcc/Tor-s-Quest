@@ -12,7 +12,7 @@ extends Node
 @onready var game_over_screen = $GameOverScreen
 
 var current_stage: Node2D
-var current_stage_num = 2
+var current_stage_num = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
